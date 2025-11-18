@@ -1,27 +1,90 @@
-# AcademicSystem
+﻿# 📘 Sistema de Gestión Académica
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 18.2.11.
+Aplicación web construida con Angular para centralizar la administración académica: alumnos, profesores, carreras, materias, inscripciones y asistencias. Incluye dashboard, calendario institucional y modo oscuro.
 
-## Development server
+## ✨ Características principales
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+- 📊 **Dashboard moderno**: métricas rápidas, calendario con eventos y agenda del día.
+- 👥 **Gestión completa**: CRUD de alumnos, profesores, carreras y materias, con formularios dinámicos y validaciones.
+- 🎯 **Filtros inteligentes**: búsqueda por nombre/apellido, agrupación alfabética, filtros por carrera/año en alumnos y materias.
+- 🕹️ **UX mejorada**: modo claro/oscuro, animaciones suaves, cards responsivas y acciones flotantes (notificaciones + tema).
+- 📅 **Inscripciones y asistencias**: paneles dedicados para inscribir alumnos y registrar asistencias con estadísticas.
 
-## Code scaffolding
+## 🛠️ Tecnologías
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+| Stack | Uso |
+| --- | --- |
+| Angular 18 + Angular Material | SPA y componentes UI |
+| RxJS | Flujo de datos simulados |
+| SCSS | Estilos personalizados y temas |
+| Angular CLI | Build, pruebas y despliegue |
 
-## Build
+## 📦 Requisitos
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+- Node.js 18+
+- npm (o yarn)
 
-## Running unit tests
+## 🚀 Instalación y ejecución
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+```bash
+# Instalar dependencias
+npm install
 
-## Running end-to-end tests
+# Servidor de desarrollo
+npx ng serve --host 0.0.0.0 --port 4300
+# Abrir http://localhost:4300
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+# Build de producción
+npx ng build
+```
 
-## Further help
+## 🧭 Uso rápido
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+1. Inicia sesión (auto-login demo incluido).
+2. Navega por la barra lateral: Inicio, Alumnos, Profesores, Materias, Carreras, Inscripciones y Asistencia.
+3. En cada módulo puedes agregar/editar/eliminar registros. Los filtros/buscadores se actualizan al instante.
+4. El dashboard muestra calendario interactivo: selecciona un día y revisa la agenda.
+5. Usa los botones flotantes para revisar notificaciones o alternar el modo de color.
+
+## 📁 Estructura destacada
+
+```
+src/
+ ├─ app/
+ │   ├─ app.component.*         # Layout general + sidenav responsive
+ │   ├─ components/
+ │   │   ├─ inicio/             # Dashboard, calendario, agenda
+ │   │   ├─ alumnos/            # Cards agrupadas + filtros
+ │   │   ├─ profesores/         # Cards + buscador por nombre
+ │   │   ├─ materias/           # Filtros por carrera/año
+ │   │   ├─ carreras/
+ │   │   ├─ inscripciones/
+ │   │   └─ asistencia/
+ │   ├─ services/data.service.ts  # Datos mock + métodos CRUD simulados
+ │   └─ pipes/dni.pipe.ts
+ ├─ assets/                     # Logo e imágenes
+ └─ styles.scss                 # Variables de tema global
+```
+
+## 🌐 Despliegue en GitHub Pages
+
+1. Ajusta `angular.json` o usa `--base-href` al compilar:
+   ```bash
+   npx ng build --output-path dist/academic-system --base-href "https://TU-USUARIO.github.io/TU-REPO/"
+   ```
+2. Publica la carpeta con `angular-cli-ghpages`:
+   ```bash
+   npx angular-cli-ghpages --dir=dist/academic-system
+   ```
+3. En GitHub → Settings → Pages: selecciona la rama `gh-pages`.
+
+## 🗺️ Roadmap sugerido
+
+- 🔗 Integrar API REST real (backend) para persistencia.
+- 🔒 Autenticación y roles (admin, docente, alumno).
+- 🧾 Reportes descargables (PDF/CSV) para cada módulo.
+- 📧 Notificaciones en tiempo real mediante WebSockets o Push.
+
+## 📄 Licencia
+
+Proyecto educativo. Puedes adaptarlo y extenderlo según tus necesidades institucionales.
