@@ -1,0 +1,80 @@
+<section class="inicio">
+  <div class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+      <h1>Administración simple y centralizada</h1>
+      <p class="hero-tagline">Monitoreá alumnos, docentes y planes desde un panel integrado.</p>
+      <button mat-flat-button color="primary" routerLink="/alumnos">
+        <mat-icon>dashboard_customize</mat-icon>
+        Ver panel
+      </button>
+    </div>
+  </div>
+
+  <div class="stats">
+    <mat-card class="stat mat-elevation-z1">
+      <mat-icon class="icon">groups</mat-icon>
+      <div class="n">{{ alumnos }}</div>
+      <div>Alumnos</div>
+    </mat-card>
+    <mat-card class="stat mat-elevation-z1">
+      <mat-icon class="icon">person</mat-icon>
+      <div class="n">{{ profesores }}</div>
+      <div>Profesores</div>
+    </mat-card>
+    <mat-card class="stat mat-elevation-z1">
+      <mat-icon class="icon">menu_book</mat-icon>
+      <div class="n">{{ materias }}</div>
+      <div>Materias</div>
+    </mat-card>
+    <mat-card class="stat mat-elevation-z1">
+      <mat-icon class="icon">account_balance</mat-icon>
+      <div class="n">{{ carreras }}</div>
+      <div>Carreras</div>
+    </mat-card>
+  </div>
+  <div class="grid">
+    <mat-card class="calendar-card">
+      <mat-card-title>Calendario Académico</mat-card-title>
+      <div class="calendar-wrap">
+        <mat-calendar
+                      [(selected)]="selectedDate"
+                      (selectedChange)="onDateSelected($event)"
+                      [dateClass]="dateClass"></mat-calendar>
+      </div>
+    </mat-card>
+
+    <mat-card class="events-card">
+      <mat-card-title>Agenda del Día</mat-card-title>
+      <div class="events-content" *ngIf="selectedEvents().length; else noEvents">
+        <article *ngFor="let ev of selectedEvents()" [ngClass]="['event-row', 'event-' + ev.type]">
+          <mat-icon>{{ eventMeta[ev.type].icon }}</mat-icon>
+          <div>
+            <strong>{{ eventMeta[ev.type].label }}</strong>
+            <p>{{ ev.label }}</p>
+          </div>
+        </article>
+      </div>
+      <ng-template #noEvents>
+        <p class="muted">Sin eventos para {{ dateLabel(selectedDate) }}.</p>
+      </ng-template>
+    </mat-card>
+
+    <mat-card class="news-wrapper">
+      <mat-card-title>Novedades</mat-card-title>
+      <div class="news-list">
+        <div class="news-card" *ngFor="let news of noticias">
+          <div class="news-icon">
+            <mat-icon>{{ news.icon }}</mat-icon>
+          </div>
+          <div class="news-copy">
+            <h4>{{ news.titulo }}</h4>
+            <p>{{ news.fecha }}</p>
+            <span>{{ news.detalle }}</span>
+          </div>
+        </div>
+      </div>
+    </mat-card>
+
+  </div>
+</section>

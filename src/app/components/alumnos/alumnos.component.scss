@@ -1,0 +1,47 @@
+.card { background: linear-gradient(145deg, rgba(255,255,255,0.95), var(--tile-bg)); border-radius: 12px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); border: 1px solid var(--tile-border); }
+.header { display:flex; justify-content: space-between; align-items:center; gap: 12px; flex-wrap: wrap; }
+.header .actions { display:flex; gap:8px; flex-wrap:wrap; }
+.header .actions button { gap:6px; }
+h2 { margin: 0 0 12px; color: var(--surface-title); font-weight: 600; }
+
+.filters { display:flex; gap:12px; flex-wrap:wrap; margin-top: 8px; margin-bottom: 8px; }
+.filters > mat-form-field { flex: 1 1 260px; min-width: 220px; }
+.filters mat-form-field {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border-radius: 12px;
+}
+.filters mat-form-field.active-filter {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(13, 71, 161, 0.2);
+}
+:host ::ng-deep .filters mat-form-field.active-filter .mat-mdc-text-field-wrapper {
+  background: rgba(25, 118, 210, 0.08);
+}
+
+.alpha { margin-bottom: 20px; }
+.alpha-title { font-weight: 700; color: var(--surface-title); margin: 8px 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.empty-state { text-align:center; padding: 28px 12px; color: var(--text-color); background: rgba(144,202,249,0.12); border-radius: 12px; border: 1px dashed var(--tile-border); margin-bottom: 16px; display:flex; flex-direction:column; align-items:center; gap: 10px; }
+.empty-state mat-icon { font-size: 36px; color: #64b5f6; }
+
+.alumno-card { border-radius: 12px; background: var(--tile-bg); border: 1px solid var(--tile-border); position: relative; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.alumno-card:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(13, 71, 161, 0.18); }
+.alumno-card .toggle-btn { position: absolute; top: 6px; right: 6px; }
+.alumno-card .avatar { background: #e3f2fd; display:flex; align-items:center; justify-content:center; }
+.alumno-card .avatar mat-icon { color: #1565c0; }
+.alumno-card mat-card-title { color: var(--surface-title); font-weight: 600; }
+.alumno-card mat-card-content p { display:flex; align-items:center; gap:8px; color: var(--text-color); }
+.alumno-card mat-card-content mat-icon { color: #90caf9; }
+
+.estado { padding: 4px 10px; border-radius: 999px; font-size: 12px; display: inline-block; }
+.estado.activo { background: #e8f5e9; color: #2e7d32; }
+.estado.inactivo { background: #ffebee; color: #c62828; }
+
+.details { margin-top: 8px; display: grid; gap: 8px; }
+.details .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 6px 16px; }
+.details .chip { background: #e3f2fd; color: #1565c0; padding: 2px 8px; border-radius: 999px; font-size: 12px; margin-right: 6px; margin-top: 6px; display: inline-block; }
+
+:host-context(.dark-theme) {
+  .card { background: var(--surface-bg); border: none; }
+  .empty-state { background: rgba(9,20,40,0.9); border-color: rgba(255,255,255,0.08); }
+}

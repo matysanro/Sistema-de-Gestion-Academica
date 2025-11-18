@@ -1,0 +1,65 @@
+﻿<section class="card">
+  <div class="header">
+    <h2>Asistencia</h2>
+    <button mat-flat-button color="primary" (click)="guardar()" [disabled]="!form.value.materiaId">
+      <mat-icon>save</mat-icon>
+      Guardar
+    </button>
+  </div>
+
+  <div class="filters" [formGroup]="form">
+    <mat-form-field appearance="fill">
+      <mat-label>Carrera</mat-label>
+      <mat-select formControlName="carreraId">
+        <mat-option [value]="null">Todas</mat-option>
+        <mat-option *ngFor="let c of carreras" [value]="c.id">{{ c.nombre }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Año</mat-label>
+      <mat-select formControlName="anio">
+        <mat-option value="all">Todos</mat-option>
+        <mat-option *ngFor="let y of years()" [value]="y">{{ y }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Materia</mat-label>
+      <mat-select formControlName="materiaId">
+        <mat-option [value]="null">Seleccione una materia</mat-option>
+        <mat-option *ngFor="let m of materiasFiltradas()" [value]="m.id">{{ m.nombre }} (Año {{ m.anio }})</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Fecha</mat-label>
+      <input matInput type="date" formControlName="fecha" />
+    </mat-form-field>
+  </div>
+
+  <div *ngIf="form.value.materiaId; else seleccione">
+    <div class="stats">
+      <mat-checkbox (change)="marcarTodos($event.checked)">Marcar todos presentes</mat-checkbox>
+      <span class="spacer"></span>
+      <span>{{ presentesCount }} / {{ totalAlumnos }} presentes</span>
+    </div>
+    <div class="empty-inline" *ngIf="!alumnosDeMateria().length">
+      <mat-icon>info</mat-icon>
+      <p>No hay alumnos inscriptos en la materia seleccionada.</p>
+    </div>
+    <mat-list *ngIf="alumnosDeMateria().length">
+      <mat-list-item *ngFor="let a of alumnosDeMateria()">
+        <div matListItemTitle>{{ a.apellido }}, {{ a.nombre }}</div>
+        <div matListItemLine>DNI: {{ a.dni | dni }} — Email: {{ a.email }}</div>
+        <div matListItemMeta>
+          <mat-checkbox [checked]="presentes.get(a.id) || false" (change)="toggle(a.id, $event.checked)">Presente</mat-checkbox>
+        </div>
+      </mat-list-item>
+    </mat-list>
+  </div>
+
+  <ng-template #seleccione>
+    <div class="empty">Seleccione una materia y fecha.</div>
+  </ng-template>
+</section>

@@ -1,0 +1,14 @@
+.card { background: linear-gradient(145deg, rgba(255,255,255,0.95), var(--tile-bg)); border: 1px solid var(--tile-border); border-radius: 12px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+.header { display:flex; align-items:center; justify-content: space-between; margin-bottom: 12px; }
+.header h2 { margin: 0 0 12px; color: var(--surface-title); font-weight: 600; }
+.filters { display:flex; gap:12px; flex-wrap:wrap; margin-bottom: 12px; }
+.filters > mat-form-field { flex: 1 1 260px; min-width: 220px; }
+.empty { padding: 12px; color: var(--text-color); }
+.stats { display:flex; align-items:center; gap:12px; margin-bottom: 8px; }
+.stats .spacer { flex:1 1 auto; }
+.empty-inline { text-align:center; padding: 20px 12px; color: #607d8b; display:flex; flex-direction:column; gap:8px; align-items:center; }
+.empty-inline mat-icon { color: #90a4ae; }
+
+:host-context(.dark-theme) {
+  .card { background: var(--surface-bg); border: none; }
+}

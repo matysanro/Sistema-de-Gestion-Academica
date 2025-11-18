@@ -1,0 +1,66 @@
+<section class="card">
+  <div class="header">
+    <h2>Profesores</h2>
+    <div class="actions">
+      <button mat-stroked-button (click)="export('csv')">
+        <mat-icon>table_view</mat-icon>
+        Exportar CSV
+      </button>
+      <button mat-stroked-button (click)="export('pdf')">
+        <mat-icon>picture_as_pdf</mat-icon>
+        Exportar PDF
+      </button>
+      <button mat-flat-button color="primary" (click)="add()">
+        <mat-icon>add</mat-icon>
+        Agregar
+      </button>
+    </div>
+  </div>
+
+  <div class="filters">
+    <mat-form-field appearance="fill">
+      <mat-label>Buscar por nombre o apellido</mat-label>
+      <input matInput [(ngModel)]="searchText" (input)="onSearchChange(searchText)" placeholder="Ej: Ana o Gómez" />
+      <button mat-icon-button matSuffix aria-label="Limpiar" *ngIf="searchText" (click)="clearSearch()">
+        <mat-icon>clear</mat-icon>
+      </button>
+    </mat-form-field>
+  </div>
+
+  <section class="grid">
+    <mat-card *ngFor="let p of filteredProfesores" class="prof-card mat-elevation-z2">
+      <button mat-icon-button class="toggle-btn" (click)="toggleDetails(p.id)" [attr.aria-label]="isExpanded(p.id) ? 'Ocultar datos' : 'Más datos'">
+        <mat-icon>{{ isExpanded(p.id) ? 'remove' : 'add' }}</mat-icon>
+      </button>
+      <mat-card-header>
+        <div mat-card-avatar class="avatar">
+          <mat-icon>person</mat-icon>
+        </div>
+        <mat-card-title>{{ p.nombre }} {{ p.apellido }}</mat-card-title>
+        <mat-card-subtitle>{{ p.especialidad }}</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <p><mat-icon>mail</mat-icon> {{ p.email }}</p>
+        <p><mat-icon>call</mat-icon> {{ p.telefono }}</p>
+        <div class="materias">
+          <strong>Materias:</strong>
+          <span *ngIf="!p.materiasIds?.length">-</span>
+          <span class="chip" *ngFor="let id of p.materiasIds">{{ getMateriaNombre(id) }}</span>
+        </div>
+        <div class="details" *ngIf="isExpanded(p.id)">
+          <mat-divider></mat-divider>
+          <div class="cols">
+            <div><strong>DNI:</strong> {{ p.dni | dni }}</div>
+            <div><strong>Fecha Nac.:</strong> {{ p.fechaNacimiento }}</div>
+            <div><strong>Domicilio:</strong> {{ p.domicilio }}</div>
+            <div><strong>Localidad:</strong> {{ p.localidad }}</div>
+          </div>
+        </div>
+      </mat-card-content>
+      <mat-card-actions>
+        <button mat-button (click)="edit(p)"><mat-icon>edit</mat-icon> Editar</button>
+        <button mat-button color="warn" (click)="remove(p)"><mat-icon>delete</mat-icon> Eliminar</button>
+      </mat-card-actions>
+    </mat-card>
+  </section>
+</section>

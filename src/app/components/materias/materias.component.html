@@ -1,0 +1,67 @@
+<section class="card">
+  <div class="header">
+    <h2>Materias</h2>
+    <div class="actions">
+      <button mat-stroked-button (click)="export('csv')">
+        <mat-icon>table_view</mat-icon>
+        Exportar CSV
+      </button>
+      <button mat-stroked-button (click)="export('pdf')">
+        <mat-icon>picture_as_pdf</mat-icon>
+        Exportar PDF
+      </button>
+      <button mat-flat-button color="primary" (click)="add()">
+        <mat-icon>add</mat-icon>
+        Agregar
+      </button>
+    </div>
+  </div>
+
+  <div class="filters">
+    <mat-form-field appearance="fill" [ngClass]="{'active-filter': carreraFilterActive}">
+      <mat-icon matPrefix>school</mat-icon>
+      <mat-label>Carrera</mat-label>
+      <mat-select [value]="selectedCarreraId" (selectionChange)="onCarreraChange($event.value)">
+        <mat-option [value]="null">Todas</mat-option>
+        <mat-option *ngFor="let c of carreras" [value]="c.id">{{ c.nombre }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" [ngClass]="{'active-filter': anioFilterActive}">
+      <mat-icon matPrefix>calendar_month</mat-icon>
+      <mat-label>Año</mat-label>
+      <mat-select [value]="selectedAnio" (selectionChange)="onAnioChange($event.value)">
+        <mat-option value="all">Todos</mat-option>
+        <mat-option *ngFor="let y of years" [value]="y">{{ y }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <div class="empty-state" *ngIf="!grupos.length">
+    <mat-icon>menu_book</mat-icon>
+    <p>No se encontraron materias con los filtros actuales.</p>
+    <button mat-stroked-button color="primary" (click)="add()">Crear materia</button>
+  </div>
+
+  <section class="grid" *ngIf="grupos.length">
+    <mat-card class="group-card" *ngFor="let g of grupos">
+      <mat-card-header>
+        <mat-card-title>{{ g.carrera.nombre }}</mat-card-title>
+        <mat-card-subtitle>{{ g.materias.length }} materias</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <mat-list>
+          <mat-list-item *ngFor="let m of g.materias">
+            <mat-icon matListItemIcon>menu_book</mat-icon>
+            <div matListItemTitle>{{ m.nombre }}</div>
+            <div matListItemLine>Año: {{ m.anio }} • ID: {{ m.id }}</div>
+            <div matListItemMeta class="item-actions">
+              <button mat-icon-button (click)="edit(m)"><mat-icon>edit</mat-icon></button>
+              <button mat-icon-button color="warn" (click)="remove(m)"><mat-icon>delete</mat-icon></button>
+            </div>
+          </mat-list-item>
+        </mat-list>
+      </mat-card-content>
+    </mat-card>
+  </section>
+</section>

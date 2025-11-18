@@ -1,0 +1,101 @@
+<section class="card">
+  <div class="header">
+    <h2>Inscripciones</h2>
+    <div class="actions">
+      <button mat-stroked-button color="primary" (click)="export('csv')">
+        <mat-icon>table_view</mat-icon>
+        Exportar CSV
+      </button>
+      <button mat-stroked-button color="primary" (click)="export('pdf')">
+        <mat-icon>picture_as_pdf</mat-icon>
+        Exportar PDF
+      </button>
+    </div>
+  </div>
+
+  <div class="filters" [formGroup]="form">
+    <mat-form-field appearance="fill">
+      <mat-label>Alumno</mat-label>
+      <mat-select formControlName="alumnoId">
+        <mat-option [value]="null">Seleccione un alumno</mat-option>
+        <mat-option *ngFor="let a of alumnos" [value]="a.id">
+          {{ a.apellido }}, {{ a.nombre }} — DNI: {{ a.dni | dni }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" *ngIf="alumnoSeleccionado">
+      <mat-label>Año</mat-label>
+      <mat-select formControlName="anio">
+        <mat-option value="all">Todos</mat-option>
+        <mat-option *ngFor="let y of [].constructor(carreraDelAlumno?.duracion || 5); let i = index" [value]="i+1">{{ i+1 }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <div class="carrera" *ngIf="carreraDelAlumno as c">
+      <mat-icon>school</mat-icon>
+      <span>{{ c.nombre }}</span>
+    </div>
+  </div>
+
+  <div class="grid" *ngIf="alumnoSeleccionado; else seleccioneAlumno">
+    <mat-card class="group-card">
+      <mat-card-header>
+        <mat-card-title>Materias disponibles</mat-card-title>
+        <mat-card-subtitle *ngIf="form.value.anio !== 'all'">Año {{ form.value.anio }}</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <ng-container *ngIf="materiasDisponibles().length; else sinDisponibles">
+          <mat-list>
+            <mat-list-item *ngFor="let m of materiasDisponibles()">
+              <mat-icon matListItemIcon>menu_book</mat-icon>
+              <div matListItemTitle>{{ m.nombre }}</div>
+              <div matListItemLine>Año: {{ m.anio }}</div>
+              <div matListItemMeta>
+                <button mat-stroked-button color="primary" (click)="inscribir(m)" [disabled]="isInscripto(m.id)">
+                  {{ isInscripto(m.id) ? 'Inscripto' : 'Inscribir' }}
+                </button>
+              </div>
+            </mat-list-item>
+          </mat-list>
+        </ng-container>
+        <ng-template #sinDisponibles>
+          <div class="empty-inline">
+            <mat-icon>hourglass_empty</mat-icon>
+            <p>No hay materias disponibles según los filtros.</p>
+          </div>
+        </ng-template>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="group-card">
+      <mat-card-header>
+        <mat-card-title>Inscripto en</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <ng-container *ngIf="inscripcionesDelAlumno().length; else sinInscripciones">
+          <mat-list>
+            <mat-list-item *ngFor="let i of inscripcionesDelAlumno()">
+              <mat-icon matListItemIcon>check_circle</mat-icon>
+              <div matListItemTitle>{{ getMateriaNombre(i.materiaId) }}</div>
+              <div matListItemLine>Año: {{ getMateriaAnio(i.materiaId) }}</div>
+              <div matListItemMeta>
+                <button mat-icon-button color="warn" (click)="quitar(i)"><mat-icon>delete</mat-icon></button>
+              </div>
+            </mat-list-item>
+          </mat-list>
+        </ng-container>
+        <ng-template #sinInscripciones>
+          <div class="empty-inline">
+            <mat-icon>assignment_turned_in</mat-icon>
+            <p>Sin materias inscriptas todavía.</p>
+          </div>
+        </ng-template>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <ng-template #seleccioneAlumno>
+    <div class="empty">Seleccione un alumno para ver materias disponibles.</div>
+  </ng-template>
+</section>

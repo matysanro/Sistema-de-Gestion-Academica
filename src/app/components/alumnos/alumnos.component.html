@@ -1,0 +1,98 @@
+<section class="card">
+  <div class="header">
+    <h2>Alumnos</h2>
+    <div class="actions">
+      <button mat-stroked-button (click)="export('csv')">
+        <mat-icon>table_view</mat-icon>
+        Exportar CSV
+      </button>
+      <button mat-stroked-button (click)="export('pdf')">
+        <mat-icon>picture_as_pdf</mat-icon>
+        Exportar PDF
+      </button>
+      <button mat-flat-button color="primary" (click)="add()">
+        <mat-icon>add</mat-icon>
+        Agregar
+      </button>
+    </div>
+  </div>
+
+  <div class="filters">
+    <mat-form-field appearance="fill" [ngClass]="{'active-filter': carreraFilterActive}">
+      <mat-icon matPrefix>school</mat-icon>
+      <mat-label>Carrera</mat-label>
+      <mat-select [value]="selectedCarreraId" (selectionChange)="onCarreraFilterChange($event.value)">
+        <mat-option [value]="null">Todas</mat-option>
+        <mat-option *ngFor="let c of carreras" [value]="c.id">{{ c.nombre }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" [ngClass]="{'active-filter': searchFilterActive}">
+      <mat-icon matPrefix>search</mat-icon>
+      <mat-label>Buscar por nombre o apellido</mat-label>
+      <input matInput [(ngModel)]="searchText" (input)="onSearchChange(searchText)" placeholder="Ej: Pérez o María" />
+      <button mat-icon-button matSuffix aria-label="Limpiar" (click)="searchText=''; onSearchChange('')">
+        <mat-icon>clear</mat-icon>
+      </button>
+    </mat-form-field>
+  </div>
+
+  <div class="empty-state" *ngIf="!grupos.length">
+    <mat-icon>person_search</mat-icon>
+    <p>No encontramos alumnos con los filtros actuales.</p>
+    <button mat-stroked-button color="primary" (click)="add()">Agregar alumno</button>
+  </div>
+
+  <div class="alpha" *ngFor="let g of grupos">
+    <div class="alpha-title">{{ g.letra }}</div>
+    <section class="grid">
+      <mat-card *ngFor="let a of g.alumnos" class="alumno-card mat-elevation-z2">
+        <button mat-icon-button class="toggle-btn" (click)="toggleDetails(a.id)" [attr.aria-label]="isExpanded(a.id) ? 'Ocultar datos' : 'Más datos'">
+          <mat-icon>{{ isExpanded(a.id) ? 'remove' : 'add' }}</mat-icon>
+        </button>
+        <mat-card-header>
+          <div mat-card-avatar class="avatar">
+            <mat-icon>person</mat-icon>
+          </div>
+          <mat-card-title>{{ a.apellido }}, {{ a.nombre }}</mat-card-title>
+          
+        </mat-card-header>
+        <mat-card-content>
+          <p><mat-icon>mail</mat-icon> {{ a.email }}</p>
+          <p><mat-icon>call</mat-icon> {{ a.telefono }}</p>
+          <p><mat-icon>account_balance</mat-icon> {{ a.carreraNombre }}</p>
+          <p><mat-icon>menu_book</mat-icon> Materias inscriptas: {{ a.materiasCount }}</p>
+          <span class="estado" [class.activo]="a.estado === 'Activo'" [class.inactivo]="a.estado === 'Inactivo'">{{ a.estado }}</span>
+          <div class="details" *ngIf="isExpanded(a.id)">
+            <mat-divider></mat-divider>
+            <div class="cols">
+              <div>
+                <strong>DNI:</strong> {{ a.dni | dni }}
+              </div>
+              <div>
+                <strong>Fecha Nac.:</strong> {{ a.fechaNacimiento }}
+              </div>
+              <div>
+                <strong>Domicilio:</strong> {{ a.domicilio }}
+              </div>
+              <div>
+                <strong>Localidad:</strong> {{ a.localidad }}
+              </div>
+            </div>
+            <div class="materias-list" *ngIf="materiasDeAlumno(a.id).length; else sinMaterias">
+              <strong>Materias:</strong>
+              <span class="chip" *ngFor="let m of materiasDeAlumno(a.id)">{{ m.nombre }} (Año {{ m.anio }})</span>
+            </div>
+            <ng-template #sinMaterias>
+              <div><em>Sin inscripciones.</em></div>
+            </ng-template>
+          </div>
+        </mat-card-content>
+        <mat-card-actions>
+          <button mat-button (click)="edit(a)"><mat-icon>edit</mat-icon> Editar</button>
+          <button mat-button color="warn" (click)="remove(a)"><mat-icon>delete</mat-icon> Eliminar</button>
+        </mat-card-actions>
+      </mat-card>
+    </section>
+  </div>
+</section>

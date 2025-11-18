@@ -1,0 +1,97 @@
+
+// Custom Theming for Angular Material
+// For more information: https://material.angular.io/guide/theming
+@use '@angular/material' as mat;
+// Plus imports for other components in your app.
+
+// Include the common styles for Angular Material. We include this here so that you only
+// have to load a single css file for Angular Material in your app.
+// Be sure that you only ever include this mixin once!
+@include mat.core();
+
+// Define light and dark themes.
+$academic-system-theme: mat.define-theme((
+  color: (
+    theme-type: light,
+    primary: mat.$azure-palette,
+    tertiary: mat.$blue-palette,
+  ),
+  density: (
+    scale: 0,
+  )
+));
+
+$academic-system-dark: mat.define-theme((
+  color: (
+    theme-type: dark,
+    primary: mat.$azure-palette,
+    tertiary: mat.$blue-palette,
+  ),
+  density: (
+    scale: 0,
+  )
+));
+
+// Include theme styles for core and each component used in your app.
+// Alternatively, you can import and @include the theme mixins for each component
+// that you are using.
+:root {
+  @include mat.all-component-themes($academic-system-theme);
+  /* UI variables for surfaces and text */
+  --surface-bg: #eef3ff;
+  --surface-title: #0b2e63;
+  --text-color: #364256;
+  /* inner tile/card contrast */
+  --tile-bg: #fbfdff;
+  --tile-border: #c8d7f6;
+  --app-background: linear-gradient(135deg, #e3ecff 0%, #f6fbff 40%, #e8f1ff 100%);
+}
+
+.dark-theme {
+  // Avoid duplicate base/typography/density by applying only color variants here
+  @include mat.all-component-colors($academic-system-dark);
+  --surface-bg: #12171f;
+  --surface-title: #90caf9;
+  --text-color: #cfd8dc;
+  --tile-bg: #0b1323; /* darker tile in dark mode */
+  --tile-border: #0b2a45;
+  --app-background: #0f1115;
+}
+
+// Comment out the line below if you want to use the pre-defined typography utility classes.
+// For more information: https://material.angular.io/guide/typography#using-typography-styles-in-your-application.
+// @include mat.typography-hierarchy($academic-system-theme);
+
+// Comment out the line below if you want to use the deprecated `color` inputs.
+// @include mat.color-variants-backwards-compatibility($academic-system-theme);
+/* You can add global styles to this file, and also import other style files */
+
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  background: var(--app-background);
+}
+
+body.dark-theme { background: #0f1115; }
+body.theme-transition,
+body.theme-transition * {
+  transition: background-color 280ms ease, color 280ms ease, border-color 280ms ease, box-shadow 280ms ease;
+}
+
+/* Fix Material outline label truncation in dialogs/inputs */
+.mat-mdc-form-field .mdc-notched-outline__notch { max-width: 100% !important; overflow: visible !important; }
+.mat-mdc-form-field .mdc-floating-label, 
+.mat-mdc-form-field .mdc-floating-label--float-above { 
+  max-width: 100% !important; 
+  overflow: visible !important; 
+  text-overflow: clip !important; 
+  white-space: nowrap; 
+}
+.mat-mdc-form-field-infix { min-width: 0; }
+
+/* Dialog title spacing */
+.mat-mdc-dialog-title, [mat-dialog-title] {
+  display: block;
+  margin: 0 0 16px !important;
+}

@@ -1,0 +1,93 @@
+<mat-sidenav-container class="layout">
+  <mat-sidenav #drawer class="sidenav"
+               [mode]="isHandset ? 'over' : 'side'"
+               [(opened)]="drawerOpened"
+               [fixedInViewport]="isHandset">
+    <div class="brand">
+      <img src="assets/logo.png" alt="Logo" class="logo" />
+      <span>Academic System</span>
+    </div>
+
+    <mat-nav-list>
+      <a mat-list-item routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+        <mat-icon>home</mat-icon>
+        <span>Inicio</span>
+      </a>
+      <a mat-list-item routerLink="/alumnos" routerLinkActive="active">
+        <mat-icon>groups</mat-icon>
+        <span>Alumnos</span>
+      </a>
+      <a mat-list-item routerLink="/materias" routerLinkActive="active">
+        <mat-icon>menu_book</mat-icon>
+        <span>Materias</span>
+      </a>
+      <a mat-list-item routerLink="/carreras" routerLinkActive="active">
+        <mat-icon>account_balance</mat-icon>
+        <span>Carreras</span>
+      </a>
+      <a mat-list-item routerLink="/profesores" routerLinkActive="active">
+        <mat-icon>person</mat-icon>
+        <span>Profesores</span>
+      </a>
+      <a mat-list-item routerLink="/inscripciones" routerLinkActive="active">
+        <mat-icon>assignment</mat-icon>
+        <span>Inscripciones</span>
+      </a>
+      <a mat-list-item routerLink="/asistencia" routerLinkActive="active">
+        <mat-icon>task_alt</mat-icon>
+        <span>Asistencia</span>
+      </a>
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <mat-toolbar color="primary" class="toolbar">
+      <button mat-icon-button class="hide-desktop" (click)="drawer.toggle()">
+        <mat-icon>menu</mat-icon>
+      </button>
+      <span class="toolbar-title">Sistema de Gestión Académica</span>
+      <span class="flex-spacer"></span>
+    </mat-toolbar>
+
+    <main class="content" [@routeAnimations]="prepareRoute(outlet)">
+      <router-outlet #outlet="outlet"></router-outlet>
+    </main>
+
+    <footer class="footer">
+      Sistema Academico
+    </footer>
+    <div class="floating-actions">
+      <button mat-fab color="primary"
+              [matMenuTriggerFor]="notifMenu"
+              matTooltip="Notificaciones"
+              [matBadge]="unreadCount"
+              matBadgeColor="warn"
+              [matBadgeHidden]="!unreadCount">
+        <mat-icon>notifications</mat-icon>
+      </button>
+      <button mat-fab color="accent"
+              (click)="toggleTheme()"
+              [attr.aria-label]="isDark ? 'Activar modo claro' : 'Activar modo oscuro'">
+        <mat-icon>{{ isDark ? 'light_mode' : 'dark_mode' }}</mat-icon>
+      </button>
+    </div>
+
+    <mat-menu #notifMenu="matMenu" class="notif-menu">
+      <ng-container *ngIf="notifications.length; else noNotifications">
+        <button mat-menu-item *ngFor="let n of notifications" class="notif-item">
+          <mat-icon>{{ n.icon }}</mat-icon>
+          <div class="notif-copy">
+            <span class="title">{{ n.title }}</span>
+            <span class="detail">{{ n.detail }}</span>
+            <small>{{ n.when }}</small>
+          </div>
+        </button>
+      </ng-container>
+    </mat-menu>
+    <ng-template #noNotifications>
+      <button mat-menu-item disabled>Sin novedades</button>
+    </ng-template>
+  </mat-sidenav-content>
+</mat-sidenav-container>
+
+

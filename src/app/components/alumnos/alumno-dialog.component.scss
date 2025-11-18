@@ -1,0 +1,5 @@
+.row { display: flex; gap: 12px; flex-wrap: wrap; }
+.row > mat-form-field { flex: 1 1 220px; min-width: 200px; }
+.grow { flex: 1 1 320px; }
+mat-form-field { width: 100%; }
+.dialog-content { padding-top: 12px; }

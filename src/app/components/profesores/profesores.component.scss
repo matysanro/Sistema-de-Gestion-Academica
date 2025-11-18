@@ -1,0 +1,49 @@
+.card { background: linear-gradient(145deg, rgba(255,255,255,0.95), var(--tile-bg)); border-radius: 12px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); border: 1px solid var(--tile-border); }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.header { display:flex; align-items:center; justify-content: space-between; margin-bottom: 12px; gap: 12px; flex-wrap: wrap; }
+.header .actions { display:flex; gap:8px; flex-wrap:wrap; }
+.header .actions button { gap:6px; }
+h2 { margin: 0 0 12px; color: var(--surface-title); font-weight: 600; }
+.filters { margin-bottom: 12px; }
+.filters mat-form-field { width: 100%; }
+
+.prof-card {
+  border-radius: 12px;
+  background: var(--tile-bg);
+  border: 1px solid var(--tile-border);
+  position: relative;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(13, 71, 161, 0.18); }
+  
+  .toggle-btn { position: absolute; top: 6px; right: 6px; }
+
+  .avatar {
+    background: #e3f2fd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    mat-icon { color: #1565c0; }
+  }
+
+  mat-card-title { color: var(--surface-title); font-weight: 600; }
+
+  mat-card-content p { display:flex; align-items:center; gap:8px; color: var(--text-color); }
+  mat-card-content mat-icon { color: #90caf9; }
+
+  .materias { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .chip { background: #e3f2fd; color: #1565c0; padding: 2px 8px; border-radius: 999px; font-size: 12px; }
+
+  .details { margin-top: 8px; display: grid; gap: 8px; }
+  .details .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 6px 16px; }
+}
+
+:host-context(.dark-theme) {
+  .card { background: var(--surface-bg); border: none; }
+}

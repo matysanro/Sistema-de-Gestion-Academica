@@ -1,0 +1,22 @@
+<h2 mat-dialog-title>{{ form.value.id ? 'Editar Materia' : 'Agregar Materia' }}</h2>
+<div mat-dialog-content class="dialog-content" [formGroup]="form">
+  <mat-form-field appearance="fill">
+    <mat-label>Nombre</mat-label>
+    <input matInput formControlName="nombre" />
+  </mat-form-field>
+  <mat-form-field appearance="fill">
+    <mat-label>Carrera</mat-label>
+    <mat-select formControlName="carreraId">
+      <mat-option *ngFor="let c of carreras" [value]="c.id">{{ c.nombre }}</mat-option>
+    </mat-select>
+  </mat-form-field>
+  <mat-form-field appearance="fill">
+    <mat-label>Año</mat-label>
+    <input matInput type="number" min="1" formControlName="anio" />
+  </mat-form-field>
+  <input type="hidden" formControlName="id" />
+</div>
+<div mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close>Cancelar</button>
+  <button mat-flat-button color="primary" (click)="save()">Guardar</button>
+</div>

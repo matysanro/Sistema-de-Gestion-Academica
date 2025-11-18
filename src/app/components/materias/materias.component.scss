@@ -1,0 +1,50 @@
+.card { background: linear-gradient(145deg, rgba(255,255,255,0.95), var(--tile-bg)); border: 1px solid var(--tile-border); border-radius: 12px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+.filters { display:flex; gap:12px; flex-wrap:wrap; margin: 8px 0 12px; }
+.filters > mat-form-field { flex: 1 1 260px; min-width: 220px; }
+.filters mat-form-field { transition: transform 0.2s ease, box-shadow 0.2s ease; border-radius: 12px; }
+.filters mat-form-field.active-filter { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(13,71,161,0.18); }
+:host ::ng-deep .filters mat-form-field.active-filter .mat-mdc-text-field-wrapper {
+  background: rgba(25, 118, 210, 0.08);
+}
+.header { display:flex; align-items:center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.header h2 { margin: 0 0 12px; color: var(--surface-title); font-weight: 600; }
+.header .actions { display:flex; gap:8px; flex-wrap:wrap; }
+.header .actions button { gap:6px; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 1200px) {
+  .grid { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+}
+
+@media (max-width: 1050px) {
+  .grid { grid-template-columns: 1fr; }
+}
+
+.group-card {
+  border-radius: 12px;
+  background: var(--tile-bg);
+  border: 1px solid var(--tile-border);
+  mat-card-title { color: var(--surface-title); font-weight: 600; }
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  &:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(13, 71, 161, 0.18); }
+}
+.group-card mat-list-item div[matListItemTitle],
+.group-card mat-list-item div[matListItemLine] {
+  white-space: normal;
+  word-break: break-word;
+}
+
+.spacer { flex: 1 1 auto; }
+.item-actions button { margin-left: 4px; }
+.empty-state { text-align:center; padding: 28px 12px; color: var(--text-color); background: rgba(144,202,249,0.12); border-radius: 12px; border: 1px dashed var(--tile-border); margin-top: 16px; }
+.empty-state mat-icon { display:block; margin-bottom: 6px; color: #64b5f6; font-size: 34px; }
+
+:host-context(.dark-theme) {
+  .card { background: var(--surface-bg); border: none; }
+  .group-card { background: var(--tile-bg); border: 1px solid rgba(255,255,255,0.15); }
+  .empty-state { background: rgba(9,20,40,0.9); border-color: rgba(255,255,255,0.08); }
+}
